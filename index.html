@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teer Pattern Generator PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    max-width:400px;
+    margin:auto;
+    padding:20px;
+}
+
+input,button{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    background:#22c55e;
+    color:white;
+    font-weight:bold;
+}
+
+.result{
+    margin-top:15px;
+    background:#020617;
+    padding:15px;
+    border-radius:10px;
+}
+
+.num{
+    display:inline-block;
+    background:#334155;
+    padding:8px 12px;
+    margin:5px;
+    border-radius:6px;
+}
+
+.top{
+    background:#22c55e;
+    color:black;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔥 Hit Guti Generator (Max 12)</h2>
+
+<input type="number" id="house" placeholder="House (e.g. 0)">
+<input type="number" id="ending" placeholder="Ending (e.g. 5)">
+<input type="text" id="values" placeholder="Values (e.g. 6,1)">
+<input type="date" id="date">
+
+<button onclick="generate()">Generate</button>
+
+<div id="output" class="result"></div>
+
+</div>
+
+<script>
+
+function generate(){
+
+ let house = document.getElementById("house").value;
+ let ending = document.getElementById("ending").value;
+ let values = document.getElementById("values").value;
+ let date = document.getElementById("date").value;
+
+ if(house==="" || ending==="" || values==="" || !date){
+  alert("Fill all fields");
+  return;
+ }
+
+ // 📅 DATE VALUE
+ let day = new Date(date).getDate();
+ let dateValue = day.toString().split('').reduce((a,b)=>a+ +b,0) % 10;
+
+ // values array
+ let valArr = values.split(",").map(x=>x.trim());
+
+ // BASE DIGITS
+ let base = [house, ending, ...valArr, dateValue];
+ base = [...new Set(base)];
+
+ // GENERATE COMBINATIONS
+ let guti = [];
+
+ for(let i=0;i<base.length;i++){
+  for(let j=0;j<base.length;j++){
+   if(i !== j){
+    guti.push(base[i] + "" + base[j]);
+   }
+  }
+ }
+
+ // REMOVE DUPLICATES
+ guti = [...new Set(guti)];
+
+ // 🔥 LIMIT TO 12 ONLY
+ let finalGuti = guti.slice(0,12);
+
+ // OUTPUT
+ let html = `<h3>📅 Date Value: ${dateValue}</h3>`;
+ html += "<h3>🎯 Hit Guti (Max 12)</h3>";
+
+ finalGuti.forEach(n=>{
+  html += `<span class="num top">${n}</span>`;
+ });
+
+ document.getElementById("output").innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>
